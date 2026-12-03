@@ -1,0 +1,11 @@
+const router = require('express').Router();
+const c = require('../controllers/petugasController');
+const {khususPetugas} = require('../middleware/auth');
+router.use(khususPetugas);
+router.get('/profil',c.profil);
+router.get('/pengajuan',c.daftarPengajuan);
+router.get('/ringkasan',c.ringkasan);
+router.put('/pengajuan/:id/tindak-lanjut',c.ubahTindakLanjut);
+router.get('/ekspor',c.eksporExcel);
+router.get('/audit-log',c.auditLog);
+module.exports = router;
